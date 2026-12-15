@@ -19,27 +19,27 @@ const googleSiteVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — Tu guía migratoria en Chile`,
+    default: `${SITE_NAME} — Orientación migratoria para avanzar con claridad`,
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    'Guía actualizada sobre visas, autodenuncia, permanencia definitiva, nacionalización y vivir en Chile. Información clara, sin jerga legal.',
+    'Guías, información migratoria y herramientas gratuitas para avanzar con claridad en cada etapa de tu vida en Chile.',
   openGraph: {
     siteName: SITE_NAME,
     locale: 'es_CL',
     type: 'website',
     images: [
       {
-        url: `/api/og?title=${encodeURIComponent(`${SITE_NAME} — Tu guía migratoria en Chile`)}`,
+        url: `/api/og?title=${encodeURIComponent(`${SITE_NAME} — Orientación migratoria para avanzar con claridad`)}`,
         width: 1200,
         height: 630,
-        alt: `${SITE_NAME} — Tu guía migratoria en Chile`,
+        alt: `${SITE_NAME} — Orientación migratoria para avanzar con claridad`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    images: [`/api/og?title=${encodeURIComponent(`${SITE_NAME} — Tu guía migratoria en Chile`)}`],
+    images: [`/api/og?title=${encodeURIComponent(`${SITE_NAME} — Orientación migratoria para avanzar con claridad`)}`],
   },
   robots: { index: true, follow: true },
   verification: { google: googleSiteVerification },

@@ -8,9 +8,9 @@ import { isIndexableArticleSlug, isIndexableToolSlug } from '@/lib/seo/indexing'
 import MigrationRouteFinder from '@/components/home/MigrationRouteFinder'
 
 export const metadata: Metadata = {
-  title: 'MigraGo — Tu guía migratoria en Chile',
+  title: 'MigraGo — Orientación migratoria para avanzar con claridad',
   description:
-    'Todo sobre Residencia Temporal, autodenuncia, Residencia Definitiva, nacionalización y cómo vivir en Chile. Información clara, actualizada y sin jerga legal.',
+    'MigraGo reúne guías, información migratoria y herramientas gratuitas para acompañarte en cada etapa de tu vida en Chile.',
   alternates: { canonical: SITE_URL },
 }
 
@@ -37,11 +37,11 @@ export default function HomePage() {
       <section className="bg-primary px-4 py-16 text-white lg:py-24">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            Tu trámite migratorio en Chile, explicado paso a paso
+            Orientación migratoria para avanzar con claridad
           </h1>
           <p className="mt-6 text-lg lg:text-xl text-white/90 max-w-3xl mx-auto leading-relaxed">
-            Guías claras sobre Residencia Temporal, Residencia Definitiva, autodenuncia y vida
-            cotidiana en Chile.{' '}
+            MigraGo reúne guías, información migratoria y herramientas gratuitas para acompañarte
+            en cada etapa.{' '}
             <span className="text-white/70">
               Basado en Ley 21.325 y normativa oficial del SERMIG.
             </span>
