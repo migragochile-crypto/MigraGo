@@ -3,34 +3,39 @@
 BEGIN;
 
 UPDATE articles
-SET content = replace(
-              replace(
-                replace(
-                  replace(
-                    replace(
-                      replace(content,
-                        'Sueldo mínimo legal:</strong> actualmente sobre $500.000 CLP mensuales',
-                        'Ingreso mínimo legal:</strong> $553.553 CLP desde mayo de 2026'),
-                        'Sueldo mínimo: $500.000 CLP mensuales (2026).',
-                        'Ingreso mínimo mensual: $553.553 CLP desde mayo de 2026.'),
-                      'Sueldo mínimo: $500.000 CLP mensual (2026).',
-                      'Ingreso mínimo mensual: $553.553 CLP desde mayo de 2026.'),
-                    'El sueldo mínimo es $500.000 CLP en 2026.',
-                    'El ingreso mínimo mensual es $553.553 CLP desde mayo de 2026.'),
-                  'El sueldo mínimo en 2026 es $500.000 CLP.',
-                  'El ingreso mínimo mensual en 2026 es $553.553 CLP desde mayo.'),
-                'El sueldo mínimo en Chile en 2026 es de <strong>$500.000 CLP mensuales</strong>',
-                'El ingreso mínimo mensual en Chile es de <strong>$553.553 CLP desde mayo de 2026</strong>'),
-              'El sueldo mínimo mensual en Chile es de <strong>$500.000 CLP</strong> en 2026',
-              'El ingreso mínimo mensual en Chile es de <strong>$553.553 CLP desde mayo de 2026</strong>'),
+SET content = replace(content, 'Sueldo mínimo legal:</strong> actualmente sobre $500.000 CLP mensuales', 'Ingreso mínimo legal:</strong> $553.553 CLP desde mayo de 2026'),
     updated_at = '2026-12-16T00:00:00-03:00'::timestamptz
-WHERE is_published = TRUE
-  AND (content LIKE '%Sueldo mínimo legal:%500.000%'
-    OR content LIKE '%Sueldo mínimo: $500.000 CLP%'
-    OR content LIKE '%El sueldo mínimo es $500.000 CLP en 2026.%'
-    OR content LIKE '%El sueldo mínimo en 2026 es $500.000 CLP.%'
-    OR content LIKE '%El sueldo mínimo en Chile en 2026 es de <strong>$500.000 CLP mensuales</strong>%'
-    OR content LIKE '%El sueldo mínimo mensual en Chile es de <strong>$500.000 CLP</strong> en 2026%');
+WHERE is_published = TRUE AND content LIKE '%Sueldo mínimo legal:%500.000%';
+
+UPDATE articles
+SET content = replace(content, 'Sueldo mínimo: $500.000 CLP mensuales (2026).', 'Ingreso mínimo mensual: $553.553 CLP desde mayo de 2026.'),
+    updated_at = '2026-12-16T00:00:00-03:00'::timestamptz
+WHERE is_published = TRUE AND content LIKE '%Sueldo mínimo: $500.000 CLP mensuales (2026)%';
+
+UPDATE articles
+SET content = replace(content, 'Sueldo mínimo: $500.000 CLP mensual (2026).', 'Ingreso mínimo mensual: $553.553 CLP desde mayo de 2026.'),
+    updated_at = '2026-12-16T00:00:00-03:00'::timestamptz
+WHERE is_published = TRUE AND content LIKE '%Sueldo mínimo: $500.000 CLP mensual (2026)%';
+
+UPDATE articles
+SET content = replace(content, 'El sueldo mínimo es $500.000 CLP en 2026.', 'El ingreso mínimo mensual es $553.553 CLP desde mayo de 2026.'),
+    updated_at = '2026-12-16T00:00:00-03:00'::timestamptz
+WHERE is_published = TRUE AND content LIKE '%El sueldo mínimo es $500.000 CLP en 2026.%';
+
+UPDATE articles
+SET content = replace(content, 'El sueldo mínimo en 2026 es $500.000 CLP.', 'El ingreso mínimo mensual en 2026 es $553.553 CLP desde mayo.'),
+    updated_at = '2026-12-16T00:00:00-03:00'::timestamptz
+WHERE is_published = TRUE AND content LIKE '%El sueldo mínimo en 2026 es $500.000 CLP.%';
+
+UPDATE articles
+SET content = replace(content, 'El sueldo mínimo en Chile en 2026 es de <strong>$500.000 CLP mensuales</strong>', 'El ingreso mínimo mensual en Chile es de <strong>$553.553 CLP desde mayo de 2026</strong>'),
+    updated_at = '2026-12-16T00:00:00-03:00'::timestamptz
+WHERE is_published = TRUE AND content LIKE '%El sueldo mínimo en Chile en 2026 es de <strong>$500.000 CLP mensuales</strong>%';
+
+UPDATE articles
+SET content = replace(content, 'El sueldo mínimo mensual en Chile es de <strong>$500.000 CLP</strong> en 2026', 'El ingreso mínimo mensual en Chile es de <strong>$553.553 CLP desde mayo de 2026</strong>'),
+    updated_at = '2026-12-16T00:00:00-03:00'::timestamptz
+WHERE is_published = TRUE AND content LIKE '%El sueldo mínimo mensual en Chile es de <strong>$500.000 CLP</strong> en 2026%';
 
 UPDATE articles
 SET faq_items = replace(
