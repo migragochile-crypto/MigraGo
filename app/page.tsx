@@ -258,6 +258,17 @@ export default function HomePage() {
             abogados ni representamos al Gobierno de Chile. Para asesoría legal personalizada,
             consulta con un profesional especialista en inmigración.
           </p>
+          <nav aria-label="Información y recursos de MigraGo" className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+            <Link href="/acerca" className="text-primary underline underline-offset-2 hover:text-primary-dark">
+              Conoce al responsable editorial
+            </Link>
+            <Link href="/metodologia" className="text-primary underline underline-offset-2 hover:text-primary-dark">
+              Consulta nuestra metodología
+            </Link>
+            <Link href="/glosario" className="text-primary underline underline-offset-2 hover:text-primary-dark">
+              Explora el glosario migratorio
+            </Link>
+          </nav>
         </div>
       </section>
     </>
